@@ -1,12 +1,17 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ôn thi giữa kì 1 Hóa học 12 - THPT Nguyễn Khuyến</title>
 <style>
-:root{--ink:#172033;--muted:#637083;--line:#dce3ec;--blue:#155eef;--bg:#f4f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink);line-height:1.5}.wrap{max-width:980px;margin:auto;padding:18px}.hero{background:#102a56;color:white;padding:22px;border-radius:16px;margin-bottom:16px}.hero h1{margin:0 0 6px;font-size:25px}.hero p{margin:0;color:#d8e4ff}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{background:#e8efff;color:#1746a2;padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px}.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:#2563eb;width:0}.section{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}.section h2{font-size:19px;margin:0 0 12px}.q{border-top:1px solid var(--line);padding:15px 0}.q:first-of-type{border-top:0}.qhead{font-weight:700;margin-bottom:8px}.prompt{white-space:pre-line;margin-bottom:10px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}.opt:has(input:checked){border-color:#2563eb;background:#eff6ff}.tfrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px dashed #e5e7eb}.tfrow:first-child{border-top:0}.tfchoices{display:flex;gap:10px}.shortinput{width:100%;max-width:300px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;background:#155eef;color:white}.btn.secondary{background:#e8edf5;color:#1f2937}.note{color:var(--muted);font-size:13px}.done{display:none;background:#ecfdf3;border:1px solid #abefc6;padding:14px;border-radius:12px}.done.show{display:block}.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}.loginGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+:root{--ink:#172033;--muted:#637083;--line:#dce3ec;--blue:#155eef;--bg:#f4f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink);line-height:1.5}.wrap{max-width:980px;margin:auto;padding:18px}.hero{background:#102a56;color:white;padding:22px;border-radius:16px;margin-bottom:16px}.hero h1{margin:0 0 6px;font-size:25px}.hero p{margin:0;color:#d8e4ff}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{background:#e8efff;color:#1746a2;padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px}.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:#2563eb;width:0}.section{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}.section h2{font-size:19px;margin:0 0 12px}.q{border-top:1px solid var(--line);padding:15px 0}.q:first-of-type{border-top:0}.qhead{font-weight:700;margin-bottom:8px}.prompt{white-space:pre-line;margin-bottom:10px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}.opt:has(input:checked){border-color:#2563eb;background:#eff6ff}.tfrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px dashed #e5e7eb}.tfrow:first-child{border-top:0}.tfchoices{display:flex;gap:10px}.shortinput{width:100%;max-width:300px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;background:#155eef;color:white}.btn.secondary{background:#e8edf5;color:#1f2937}.note{color:var(--muted);font-size:13px}.done{display:none;background:#ecfdf3;border:1px solid #abefc6;padding:14px;border-radius:12px}.done.show{display:block}.done ol{padding-left:22px}.done li{margin:7px 0;font-size:14px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}.loginGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .loginGrid label{display:flex;flex-direction:column;gap:6px;font-weight:700}
 .navGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .navBtn{border:1px solid #cbd5e1;background:#f1f5f9;color:#334155;border-radius:9px;padding:9px 4px;font-weight:700;cursor:pointer}
 .navBtn.done{background:#dcfce7;border-color:#86efac;color:#166534}
-.navBtn.current{background:#dbeafe;border-color:#2563eb;color:#1d4ed8;outline:2px solid #2563eb}
+.navBtn.current{outline:2px solid #2563eb;outline-offset:1px}
 .navBtn.review{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+.navBtn.partial{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+.navBtn.done{background:#dcfce7;border-color:#22c55e;color:#166534}
+.leaveStatus{display:flex;flex-wrap:wrap;align-items:center;gap:8px;line-height:1.5}
+.leaveCounter{font-weight:800;color:#b42318;background:#fee4e2;padding:4px 10px;border-radius:8px}
+.leaveWarning{font-size:14px;color:#9a3412;margin-top:8px}
 .pageQuestion{min-height:330px}
 .opt{align-items:center}
 .opt input[type=radio]{appearance:none;width:19px;height:19px;border:2px solid #64748b;border-radius:50%;margin:0 4px 0 0;flex:0 0 19px}
@@ -29,7 +34,7 @@
 <div id="appPanel" hidden><div class="bar"><span class="pill" id="studentInfo"></span><span class="pill" id="answered">Đã trả lời: 0 / 28</span><span class="pill" id="timer">Thời gian: 45:00</span></div><div class="progress"><div id="progressFill"></div></div>
 <section class="section"><h2>BẢNG ĐIỀU HƯỚNG 28 CÂU</h2>
 <p class="note">Xám: chưa làm · Xanh dương: câu đang mở · Xanh lá: đã trả lời · Vàng: đánh dấu xem lại.</p><div class="navGrid" id="navGrid"></div></section>
-<div id="exam"></div><div class="section" id="securityStatus"><b>Theo dõi thao tác rời màn hình:</b> <span id="leaveCount">0 / 3 lần</span><span class="note" id="leaveMessage">Nếu chuyển khỏi màn hình bài làm 3 lần, hệ thống tự động nộp. Nếu rời màn hình liên tục quá 60 giây, hệ thống cũng tự động nộp.</span></div>
+<div id="exam"></div><div class="section" id="securityStatus"><div class="leaveStatus"><b>Theo dõi rời màn hình:</b><span class="leaveCounter" id="leaveCount">0 / 3 lần</span><span id="leaveState">Chưa vi phạm</span></div><div class="leaveWarning" id="leaveMessage">Cảnh báo: Rời màn hình 3 lần hoặc liên tục quá 60 giây sẽ tự động nộp bài.</div></div>
 <div class="actions"><button class="btn" id="finish">Nộp bài</button><button class="btn secondary" id="reset">Xóa tiến độ trên thiết bị này</button></div><div class="done" id="done"></div></div><div class="footer">THPT NGUYỄN KHUYẾN · ÔN TẬP HÓA HỌC 12</div></main>
 
 <script>
@@ -40,16 +45,43 @@ let state=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{"completed":0,"answers
 let profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');
 let code=state.completed%6, cycle=Math.floor(state.completed/6)+1;
 let current=1, secondsLeft=EXAM_SECONDS, timerId=null, leaveCount=0, awayTimer=null;
+let variantChoice={};
 let active=false, submitted=false, review={...(state.review||{})};
-const ANSWER_KEY={mcq:{},tf:{},short:{}};
-// Chưa đưa đáp án vào đây khi chưa có bảng đáp án được giáo viên xác nhận.
+// Đáp án theo đúng thứ tự câu trong từng nhóm. Mỗi lượt chọn biến thể code % số câu của nhóm.
+// MCQ: các đáp án nhóm 1-18 theo bảng đáp án đã rà soát trước đó.
+const ANSWER_KEY={
+ mcq:{
+  1:['A','A','A','B','B','A'],2:['C','B','C','A','B','A'],3:['B','B','C','A','B'],
+  4:['C','C','D','D','C','D'],5:['A','A','B','C','D','A'],6:['C','B','A','B','C','A'],
+  7:['B','B','B','B','C','C'],8:['A','B','C','B','A','B','B','C'],
+  9:['B','C','C','C','C','C'],10:['B','B','C','C','C','B'],
+  11:['A','B','C','A','B','A'],12:['C','C','C','A','B','C'],
+  13:['D','C','C','C','C','B'],14:['B','B','A','A','C','D'],
+  15:['D','B','C','A','C','B'],16:['D','B','C','A','C','B'],
+  17:['D','A','B','C','D','B'],18:['B','B','A','B','B','B']
+ },
+ tf:{
+  19:[null,null,['Đ','S','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S']],
+  20:[['S','Đ','S','Đ'],['Đ','Đ','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['S','S','Đ','S']],
+  21:[['Đ','S','S','Đ'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['S','S','Đ','S']],
+  22:[['Đ','Đ','S','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S'],['Đ','S','Đ','S']]
+ },
+ short:{
+  23:[20.4,91.8,83.4,91.2,12.0,18.3],
+  24:[45.0,36.0,43.2,18.0,0.30,21.6],
+  25:[374,146,245,189,374,188],
+  26:[250,19.4,27.8,15.3,11.15,25.1],
+  27:[21.0,18.0,33.6,25.0,19.0,9.0],
+  28:[2.71,-0.76,0.80,-0.44,-2.37]
+ }
+};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function chem(s){
  return String(s).replace(/([A-Za-z)])(\d+)/g,(_,a,n)=>a+[...n].map(d=>'₀₁₂₃₄₅₆₇₈₉'[+d]).join(''))
  .replace(/(Cu|Fe|Zn|Mg|Ag|Al|NH|NO|SO|CO|PO)([₀-₉]*)([0-9]*[+-])/g,(_,a,b,c)=>a+b+c.replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).replace('+','⁺').replace('-','⁻'));
 }
 function shuffle(a,seed){let x=a.slice(),v=(seed+1)*2654435761>>>0;for(let i=x.length-1;i>0;i--){v=(v*1664525+1013904223)>>>0;let j=v%(i+1);[x[i],x[j]]=[x[j],x[i]];}return x;}
-function getQ(g){let a=g.questions||[];return a.length?a[code%a.length]:(a[0]||'Chưa có dữ liệu câu hỏi.');}
+function getQ(g){let a=g.questions||[],n=g.group;return a.length?a[(variantChoice[n]??0)%a.length]:(a[0]||'Chưa có dữ liệu câu hỏi.');}
 function splitMCQ(raw){
  const re=/(?:^|\s)([ABCD])\.\s*/g,ms=[...raw.matchAll(re)],opts=[];
  if(ms.length>=2){let first=ms[0].index+(raw[ms[0].index]===' '?1:0),title=raw.slice(0,first).trim();
@@ -71,6 +103,7 @@ function startApp(){
 document.getElementById('startBtn').addEventListener('click',startApp);
 function startExam(){
  current=1;secondsLeft=EXAM_SECONDS;leaveCount=0;active=true;submitted=false;
+ variantChoice={};BANK.forEach(g=>{variantChoice[g.group]=Math.floor(Math.random()*(g.questions||[]).length);});
  state.answers={};review={};state.review={};persist();render();startClock();window.scrollTo({top:0,behavior:'smooth'});
 }
 function startClock(){
@@ -85,12 +118,18 @@ function updateTimer(){
 }
 function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
 function questionData(n){const g=BANK[n-1],raw=getQ(g),type=n<=18?'mcq':n<=22?'tf':'short';return {raw,type,key:`q${n}`};}
-function answered(n){
+function questionProgress(n){
  const d=questionData(n),a=state.answers[d.key];
- if(d.type==='mcq')return !!a;
- if(d.type==='tf'){const count=(d.raw.split('\n').slice(1).filter(x=>/^[a-d]\)/i.test(x.trim()))).length;return count>0&&Array.from({length:count},(_,i)=>state.answers[`${d.key}_${i}`]).every(Boolean);}
- return !!(a&&String(a).trim());
+ if(d.type==='mcq')return a?'complete':'empty';
+ if(d.type==='tf'){
+  const count=d.raw.split('\n').slice(1).filter(x=>/^[a-d]\)/i.test(x.trim())).length;
+  const filled=Array.from({length:count},(_,i)=>state.answers[`${d.key}_${i}`]).filter(Boolean).length;
+  return filled===0?'empty':filled===count?'complete':'partial';
+ }
+ return a&&String(a).trim()?'complete':'empty';
 }
+function answered(n){return questionProgress(n)==='complete';}
+
 function render(){
  document.getElementById('exam').innerHTML='';
  document.getElementById('navGrid').innerHTML=Array.from({length:28},(_,i)=>`<button type="button" class="navBtn" data-jump="${i+1}">${i+1}</button>`).join('');
@@ -118,7 +157,14 @@ function renderQuestion(){
 }
 function goTo(n){if(!active||submitted)return;current=Math.max(1,Math.min(28,n));renderQuestion();updateNavigation();window.scrollTo({top:0,behavior:'smooth'});}
 function updateNavigation(){
- document.querySelectorAll('.navBtn').forEach(b=>{let n=+b.dataset.jump,k=`q${n}`;b.classList.toggle('done',answered(n));b.classList.toggle('current',n===current);b.classList.toggle('review',!!review[k]);});
+ document.querySelectorAll('.navBtn').forEach(b=>{
+  const n=+b.dataset.jump,k=`q${n}`,status=questionProgress(n);
+  b.classList.toggle('done',status==='complete');
+  b.classList.toggle('partial',status==='partial');
+  b.classList.toggle('current',n===current);
+  b.classList.toggle('review',!!review[k] && status!=='partial' && status!=='complete');
+  b.title=status==='complete'?'Đã hoàn thành':status==='partial'?'Đã trả lời một phần':'Chưa làm';
+ });
 }
 function updateCount(){
  let c=0;for(let n=1;n<=28;n++)if(answered(n))c++;
@@ -130,26 +176,67 @@ function checkComplete(){
  if(missing.length){alert(`Thầy/các em còn câu chưa hoàn thành: ${missing.join(', ')}. Có thể chọn số câu trên bảng điều hướng để làm tiếp.`);return;}
  submitExam('Đã hoàn thành đủ 28 câu.');
 }
+function numericValue(value){
+ const normalized=String(value??'').trim().replace(/,/g,'.').replace(/−/g,'-');
+ const m=normalized.match(/[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
+ return m?Number(m[0]):NaN;
+}
 function gradeExam(){
- // Không tự chấm khi chưa có đáp án được giáo viên xác nhận.
- return {available:false,reason:'Ngân hàng hiện chưa chứa đáp án chuẩn có cấu trúc cho tất cả các biến thể câu hỏi. Cần xác nhận đáp án trước khi bật chấm điểm tự động.'};
+ let earned=0,possible=0,ungraded=0,details=[];
+ for(let n=1;n<=28;n++){
+  const g=BANK[n-1],idx=variantChoice[n]??0,key=`q${n}`,raw=getQ(g),answer=state.answers[key];
+  if(n<=18){
+   const correct=ANSWER_KEY.mcq[n]?.[idx];
+   if(!correct){ungraded+=0.25;details.push({n,status:'pending',label:'Chưa có đáp án chuẩn'});continue;}
+   possible+=0.25;const ok=answer===correct;if(ok)earned+=0.25;
+   details.push({n,status:ok?'correct':'wrong',given:answer||'Chưa trả lời',correct,kind:'mcq'});
+  }else if(n<=22){
+   const correct=ANSWER_KEY.tf[n]?.[idx];
+   const lines=raw.split('\n').filter(x=>/^[a-d]\)/i.test(x.trim()));
+   if(!correct){ungraded+=lines.length*0.25;details.push({n,status:'pending',label:'Chưa có đáp án chuẩn'});continue;}
+   const rows=[];lines.forEach((_,j)=>{
+    possible+=0.25;const given=state.answers[`${key}_${j}`]||'';const ok=given===correct[j];if(ok)earned+=0.25;
+    rows.push({given:given||'Chưa chọn',correct:correct[j],ok});
+   });
+   details.push({n,status:rows.every(x=>x.ok)?'correct':'wrong',kind:'tf',rows});
+  }else{
+   const correct=ANSWER_KEY.short[n]?.[idx];
+   if(correct===undefined){ungraded+=0.25;details.push({n,status:'pending',label:'Chưa có đáp án chuẩn'});continue;}
+   possible+=0.25;const val=numericValue(answer),ok=Number.isFinite(val)&&Math.abs(val-correct)<=Math.max(0.015,Math.abs(correct)*0.0005);if(ok)earned+=0.25;
+   details.push({n,status:ok?'correct':'wrong',given:answer||'Chưa trả lời',correct,kind:'short'});
+  }
+ }
+ return {available:true,earned,possible,ungraded,details};
+}
+function renderGradeDetails(c){
+ return c.details.map(x=>{
+  if(x.status==='pending')return `<li><b>Câu ${x.n}:</b> ${esc(x.label)} — chưa tính điểm.</li>`;
+  if(x.kind==='tf')return `<li><b>Câu ${x.n}:</b> ${x.rows.map((r,i)=>`${'abcd'[i]}) ${r.given} (đáp án ${r.correct}) ${r.ok?'✓':'✗'}`).join('; ')}</li>`;
+  return `<li><b>Câu ${x.n}:</b> Bạn chọn/nhập <b>${esc(x.given)}</b> · Đáp án: <b>${esc(x.correct)}</b> ${x.status==='correct'?'✓':'✗'}</li>`;
+ }).join('');
 }
 function submitExam(reason){
  if(!active||submitted)return;
  submitted=true;active=false;if(timerId)clearInterval(timerId);if(awayTimer)clearTimeout(awayTimer);
  const c=gradeExam(),d=document.getElementById('done');d.classList.add('show');
- d.innerHTML=`<h2>ĐÃ NỘP BÀI</h2><p><b>${esc(profile.name)} · Lớp ${esc(profile.klass)}</b></p><p>${esc(reason)}</p><p>Thời gian làm bài: ${Math.floor((EXAM_SECONDS-secondsLeft)/60)} phút ${((EXAM_SECONDS-secondsLeft)%60)} giây.</p><p><b>Chấm điểm tự động:</b> Chưa bật — cần hoàn thiện và xác nhận đáp án chuẩn của từng câu trước khi công bố điểm, để bảo đảm kết quả chính xác.</p><p>Bạn có muốn làm đề tiếp theo không?</p><div class="actions"><button class="btn" id="yesNext">Có, làm đề tiếp theo</button><button class="btn secondary" id="laterNext">Để làm sau</button></div>`;
+ d.innerHTML=`<h2>ĐÃ NỘP BÀI</h2><p><b>${esc(profile.name)} · Lớp ${esc(profile.klass)}</b></p><p>${esc(reason)}</p><p>Thời gian làm bài: ${Math.floor((EXAM_SECONDS-secondsLeft)/60)} phút ${((EXAM_SECONDS-secondsLeft)%60)} giây.</p><p><b>Số câu đã hoàn thành:</b> ${Array.from({length:28},(_,i)=>i+1).filter(answered).length} / 28.</p><p><b>Điểm chấm tự động:</b> ${c.earned.toFixed(2)} / ${c.possible.toFixed(2)} điểm trên các ý đã có đáp án chuẩn.</p>${c.ungraded?`<p><b>Lưu ý:</b> Còn ${c.ungraded.toFixed(2)} điểm chưa chấm do một số biến thể chưa có đáp án được xác nhận; điểm trên chưa quy đổi thành thang 10.</p>`:''}<p><b>Chi tiết đáp án:</b></p><ol>${renderGradeDetails(c)}</ol><p>Bạn có muốn làm đề tiếp theo không?</p><div class="actions"><button class="btn" id="yesNext">Có, làm đề tiếp theo</button><button class="btn secondary" id="laterNext">Để làm sau</button></div>`;
  document.getElementById('yesNext').onclick=()=>{state.completed++;code=state.completed%6;cycle=Math.floor(state.completed/6)+1;startExam();document.getElementById('done').classList.remove('show');};
  document.getElementById('laterNext').onclick=()=>{d.innerHTML+='<p>Tiến độ đã nộp được lưu trên thiết bị này. Khi quay lại, học sinh có thể bắt đầu lượt ôn tập tiếp theo.</p>';};
 }
 document.getElementById('finish').onclick=()=>{if(!confirm('Bạn chắc chắn muốn nộp bài?'))return;submitExam('Học sinh chủ động nộp bài.');};
 document.getElementById('reset').onclick=()=>{if(confirm('Xóa toàn bộ tiến độ và quay về từ đầu trên thiết bị này?')){if(timerId)clearInterval(timerId);localStorage.removeItem(STORAGE_KEY);state={completed:0,answers:{},review:{},results:[]};code=0;setProfileUI();document.getElementById('done').classList.remove('show');}};
 let awayStarted=0;
+function updateLeaveDisplay(message){
+ const c=document.getElementById('leaveCount'),st=document.getElementById('leaveState'),msg=document.getElementById('leaveMessage');
+ if(c)c.textContent=`${leaveCount} / 3 lần`;
+ if(st)st.textContent=message|| (leaveCount===0?'Chưa vi phạm':`Đã rời màn hình ${leaveCount} lần`);
+ if(msg&&message)msg.textContent=message;
+}
 document.addEventListener('visibilitychange',()=>{
  if(!active||submitted)return;
- if(document.hidden){leaveCount++;if(leaveCount>=3){submitExam('Tự động nộp: đã rời màn hình 3 lần.');return;}
- awayStarted=Date.now();if(awayTimer)clearTimeout(awayTimer);awayTimer=setTimeout(()=>{if(document.hidden&&active)submitExam('Tự động nộp: rời màn hình liên tục quá 60 giây.');},60000);
- }else{if(awayTimer)clearTimeout(awayTimer);awayTimer=null;awayStarted=0;}
+ if(document.hidden){leaveCount++;updateLeaveDisplay(`Cảnh báo: Đã rời màn hình ${leaveCount}/3 lần.`);if(leaveCount>=3){submitExam('Tự động nộp: đã rời màn hình 3 lần.');return;}
+ awayStarted=Date.now();if(awayTimer)clearTimeout(awayTimer);awayTimer=setTimeout(()=>{if(document.hidden&&active){updateLeaveDisplay('Cảnh báo: Đã rời màn hình liên tục quá 60 giây.');submitExam('Tự động nộp: rời màn hình liên tục quá 60 giây.');}},60000);
+ }else{if(awayTimer)clearTimeout(awayTimer);awayTimer=null;awayStarted=0;updateLeaveDisplay(leaveCount?`Đã quay lại. Số lần rời màn hình: ${leaveCount}/3.`:'Chưa vi phạm');}
 });
 document.getElementById('startBtn').addEventListener('click',startApp);
 setProfileUI();
