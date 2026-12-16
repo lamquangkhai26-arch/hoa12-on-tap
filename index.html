@@ -20,15 +20,17 @@ function makeExam(){
  const mc=[];for(let c=1;c<=5;c++){let n=c===5?2:4;mc.push(...shuffle(BANK.mcq.filter(x=>x.ch===c)).slice(0,n))}
  const tf=[1,2,3].map(c=>shuffle(BANK.tf.filter(x=>x.ch===c))[0]);tf.push(shuffle(BANK.tf.filter(x=>x.ch===4||x.ch===5))[0]);
  const sh=[];for(let c=1;c<=5;c++){let n=c===2?2:1;sh.push(...shuffle(BANK.short.filter(x=>x.ch===c)).slice(0,n))}
- return shuffle(mc.map(x=>({...x,type:'mcq',o:shuffle(x.o.map((v,i)=>({v,correct:i===x.a})))}))
- .concat(tf.map(x=>({...x,type:'tf',s:shuffle(x.s.map((v,i)=>({v:v[0],correct:v[1],key:i})))})))
- .concat(sh.map(x=>({...x,type:'short'}))));
+ // Đảo thứ tự câu hỏi riêng trong từng phần; không trộn lẫn ba phần.
+ const partI=shuffle(mc.map(x=>({...x,type:'mcq',o:shuffle(x.o.map((v,i)=>({v,correct:i===x.a})))})));
+ const partII=shuffle(tf.map(x=>({...x,type:'tf',s:shuffle(x.s.map((v,i)=>({v:v[0],correct:v[1],key:i})))})));
+ const partIII=shuffle(sh.map(x=>({...x,type:'short'})));
+ return partI.concat(partII,partIII);
 }
 function startExam(){student=document.getElementById('student').value.trim();klass=document.getElementById('className').value.trim();if(!student||!klass){alert('Vui lòng nhập họ tên và lớp.');return}
  exam=makeExam();answers={};idx=0;seconds=2700;violations=0;submitted=false;
  document.getElementById('login').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');document.getElementById('who').textContent=student+' · '+klass;render();tick=setInterval(()=>{seconds--;document.getElementById('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(seconds<=0)submitExam(true)},1000);
 }
-function partName(q){return q.type==='mcq'?'PHẦN I · TRẮC NGHIỆM':q.type==='tf'?'PHẦN II · ĐÚNG / SAI':'PHẦN III · TRẢ LỜI NGẮN'}
+function partName(q){return q.type==='mcq'?'PHẦN I · TRẮC NGHIỆM (CÂU 1–18)':q.type==='tf'?'PHẦN II · ĐÚNG / SAI (CÂU 19–22)':'PHẦN III · TRẢ LỜI NGẮN (CÂU 23–28)'}
 function render(){let q=exam[idx],a=answers[idx];document.getElementById('part').textContent=partName(q)+' · Chương '+q.ch;document.getElementById('counter').textContent='Câu '+(idx+1)+' / 28';
  let box=document.getElementById('question');box.innerHTML='<div class="qtitle">'+q.q+'</div>';
  if(q.type==='mcq'){q.o.forEach((o,i)=>{let l=document.createElement('label');l.className='choice';l.innerHTML='<input type="radio" name="ans" '+(a===i?'checked':'')+'> <b>'+String.fromCharCode(65+i)+'.</b> '+o.v;l.querySelector('input').onchange=()=>{answers[idx]=i;renderPalette()};box.appendChild(l)})}
