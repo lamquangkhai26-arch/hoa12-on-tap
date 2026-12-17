@@ -14,7 +14,23 @@ const MCQ_KEYS={1:['A','A','A','B','B','A'],2:['C','B','C','A','B','A'],3:['B','
 const TF_KEYS={19:['ĐSĐS','ĐSĐS','ĐSĐS','ĐSĐS','ĐSĐS','ĐSĐS'],20:['SĐSĐ','ĐĐĐS','ĐSĐS','ĐSĐS','ĐSĐS','SSĐS'],21:['ĐSSĐ','ĐSĐS','ĐSĐS','ĐSĐS','ĐSĐS','SSĐS'],22:['ĐĐSS','ĐSĐS','ĐSĐS','ĐSĐS','ĐSĐS','ĐSĐS','ĐSĐS','ĐSĐS','ĐĐSS']};
 const SHORT_KEYS={23:['20.4','91.8','83.4','91.2','12.0','18.3'],24:['45.0','36.0','43.2','18.0','0.30','21.6'],25:['374','146','245','189','374','188'],26:['250','19.4','27.8','15.3','11.15','25.1'],27:['21.0','18.0','33.6','25.0','19.0','9.0'],28:['2.71','-0.76','0.80','-0.44','-2.37']};
 // Để trống ở bản này; sau khi tạo Google Apps Script sẽ dán URL Web App vào đây.
-const SHEETS_WEB_APP_URL='';
+const SHEETS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbybA_P2WLPm4zV1n4JNB1Y1RMnQtiEVuZf8eYaYlCCSv7H51WbEHDMhlMn8EvV0WujT0g/exec';
+
+// Gửi dữ liệu đến Google Sheets theo đúng cấu trúc Apps Script hiện có.
+function sendToGoogleSheets(data){
+  if(!SHEETS_WEB_APP_URL)return;
+  try{
+    fetch(SHEETS_WEB_APP_URL,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(data),
+      keepalive:true
+    }).catch(err=>console.warn('Không gửi được dữ liệu Google Sheets:',err));
+  }catch(err){
+    console.warn('Lỗi kết nối Google Sheets:',err);
+  }
+}
 const STORE='hoa12_6code_v2';let db=loadDB(),student=null,currentCode=0,active=false,submitted=false,timerId=null,seconds=2700,startedAt=0;
 function loadDB(){try{return JSON.parse(localStorage.getItem(STORE))||{students:{}}}catch(e){return {students:{}}}}
 function saveDB(){localStorage.setItem(STORE,JSON.stringify(db))}
@@ -26,7 +42,15 @@ function pickQuestion(group,code){if(group.group===19){const ix=[2,3,4,5,2,3][co
 function parseMCQ(raw){const re=/(?:^|\s)([ABCD])\.\s*/g,ms=[...raw.matchAll(re)],opts=[];if(ms.length>=2){const start=ms[0].index+(raw[ms[0].index]===' '?1:0);const title=raw.slice(0,start).trim();for(let i=0;i<ms.length;i++){let a=ms[i].index+ms[i][0].length,b=i+1<ms.length?ms[i+1].index:raw.length;opts.push({label:ms[i][1],text:raw.slice(a,b).trim()})}return {title,opts}}return {title:raw,opts:[]}}
 function shuffleOptions(opts,seed){let a=opts.slice(),x=(seed+1)*2654435761>>>0;for(let i=a.length-1;i>0;i--){x=(x*1664525+1013904223)>>>0;let j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function show(id){['login','chooser','testScreen','summary'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
-document.getElementById('continueBtn').onclick=()=>{let n=document.getElementById('studentName').value.trim(),c=document.getElementById('studentClass').value.trim();if(!n||!c){alert('Vui lòng nhập đầy đủ họ tên và lớp.');return}let key=studentKey(n,c);student={name:n,className:c,key};if(!db.students[key])db.students[key]={name:n,className:c,cycles:[newCycle()]};saveDB();showChooser()};
+document.getElementById('continueBtn').onclick=()=>{let n=document.getElementById('studentName').value.trim(),c=document.getElementById('studentClass').value.trim();if(!n||!c){alert('Vui lòng nhập đầy đủ họ tên và lớp.');return}let key=studentKey(n,c);student={name:n,className:c,key};if(!db.students[key])db.students[key]={name:n,className:c,cycles:[newCycle()]};saveDB();
+sendToGoogleSheets({
+  action:'visit',
+  name:student.name,
+  className:student.className,
+  event:'Truy cập trang ôn tập Hóa 12',
+  device:navigator.userAgent
+});
+showChooser()};
 function newCycle(){return {codes:{},createdAt:new Date().toISOString()}}
 function currentCycle(){let r=getRecord();if(!r.cycles.length)r.cycles.push(newCycle());return r.cycles[r.cycles.length-1]}
 function showChooser(){let r=getRecord(),cy=currentCycle();document.getElementById('welcome').textContent=`Xin chào ${r.name} · Lớp ${r.className}. Hãy chọn một trong sáu mã đề.`;let grid=document.getElementById('codeGrid');grid.innerHTML='';for(let i=0;i<6;i++){let result=cy.codes[i],card=document.createElement('button');card.className='codecard';card.type='button';card.disabled=!!result;card.innerHTML=`<h3>MÃ ĐỀ ${i+1}</h3>${result?`<span class="status done">Đã hoàn thành</span><p class="score">${result.score.toFixed(2)} điểm</p><p>${result.auto?'Tự động nộp':'Đã nộp bài'}</p>`:`<span class="status">Chưa làm</span><p>28 câu · 45 phút</p><p>Chọn để bắt đầu</p>`}`;card.onclick=()=>startTest(i);grid.appendChild(card)}show('chooser');if(Object.keys(cy.codes).length===6)showSummary()}
@@ -45,7 +69,18 @@ function saveDraft(){let d=answerStore();document.querySelectorAll('#exam input[
 function updateCount(){let d=answerStore(),c=0;for(let n=1;n<=28;n++){let k='q'+n,g=BANK[n-1];if(g.type==='mcq'){if(d[k])c++}else if(g.type==='tf'){let count=0;for(let j=0;j<4;j++)if(d[k+'_'+j])count++;if(count===4)c++}else if(d[k])c++}document.getElementById('answered').textContent=`Đã trả lời: ${c} / 28`;document.getElementById('progressFill').style.width=(c/28*100)+'%'}
 function numeric(s){let t=String(s??'').trim().replace(/\s/g,'').replace(',','.').replace(/(gam|g|kg|mol|mL|ml|V|volt)/gi,'');let m=t.match(/[+-]?\d+(?:\.\d+)?/);return m?Number(m[0]):NaN}
 function grade(code){let d=currentCycle().drafts?.[code]||{},earned=0,max=0,correct=0,details=[],ungraded=[];for(let n=1;n<=28;n++){let g=BANK[n-1],raw=pickQuestion(g,code),k='q'+n,desc='';if(g.type==='mcq'){let ans=MCQ_KEYS[n]?.[code%MCQ_KEYS[n].length];if(!ans){ungraded.push(n);continue}max+=1;let ok=d[k]===ans;if(ok){earned++;correct++}desc=ok?'Đúng (+0,25 điểm)':`Sai (đáp án ${ans})`;details.push({q:n,desc,ok})}else if(g.type==='tf'){let arr=TF_KEYS[n]?.[code%TF_KEYS[n].length];if(!arr){ungraded.push(n);continue}let parts=[];for(let j=0;j<4;j++){max++;let user=d[k+'_'+j]||'-',right=arr[j],ok=user===right;if(ok){earned++;correct++}parts.push(`${'abcd'[j]}: ${ok?'đúng':'sai'}${ok?' (+0,25)':' (đáp án '+right+')'}`)}details.push({q:n,desc:parts.join('; '),ok:parts.every(x=>x.includes('đúng'))})}else{let arr=SHORT_KEYS[n],ans=arr?.[code%arr.length];if(ans==null){ungraded.push(n);continue}max+=1;let got=numeric(d[k]),want=Number(ans),ok=Number.isFinite(got)&&Math.abs(got-want)<=Math.max(.05,Math.abs(want)*.005);if(ok){earned++;correct++}desc=ok?'Đúng (+0,25 điểm)':`Sai (đáp án ${ans})`;details.push({q:n,desc,ok})}}let score=earned*0.25;return {score,earned,max,correct,details,ungraded}}
-function submitTest(reason='Học sinh nộp bài',auto=false){if(!active||submitted)return;saveDraft();submitted=true;active=false;if(timerId)clearInterval(timerId);let res=grade(currentCode),cy=currentCycle();cy.codes[currentCode]={...res,auto,reason,submittedAt:new Date().toISOString(),durationSeconds:Math.round((Date.now()-startedAt)/1000)};saveDB();showResult(currentCode,cy.codes[currentCode]);}
+function submitTest(reason='Học sinh nộp bài',auto=false){if(!active||submitted)return;saveDraft();submitted=true;active=false;if(timerId)clearInterval(timerId);let res=grade(currentCode),cy=currentCycle();cy.codes[currentCode]={...res,auto,reason,submittedAt:new Date().toISOString(),durationSeconds:Math.round((Date.now()-startedAt)/1000)};
+saveDB();
+sendToGoogleSheets({
+  action:'result',
+  name:student.name,
+  className:student.className,
+  code:'Mã đề '+(currentCode+1),
+  score:res.score,
+  correct:res.correct,
+  status:auto?('Tự động nộp - '+reason):'Đã nộp'
+});
+showResult(currentCode,cy.codes[currentCode]);}
 function showResult(code,r){show('summary');let detail=r.details.map(x=>`<li>Câu ${x.q}: ${x.desc}</li>`).join('');document.getElementById('summaryBody').innerHTML=`<div class="result"><b>Mã đề ${code+1} · ${r.auto?'Tự động nộp bài':'Đã nộp bài'}</b><br><strong>${r.score.toFixed(2)} / 10 điểm</strong><p>Đúng ${r.correct}/${r.max} ý chấm điểm (mỗi ý đúng 0,25 điểm).</p><p>${r.ungraded.length?'Chưa chấm tự động nhóm: '+r.ungraded.join(', '):'Đã chấm đủ các câu.'}</p></div><details><summary>Xem kết quả từng câu</summary><ol>${detail}</ol></details><p class="note">Điểm đã được lưu trên thiết bị này. Khi kết nối Google Sheets, kết quả sẽ được gửi lên bảng tổng hợp của giáo viên.</p>`;document.getElementById('practiceAgain').classList.toggle('hidden',Object.keys(currentCycle().codes).length!==6);document.getElementById('toCodes').onclick=showChooser}
 document.getElementById('finish').onclick=()=>{if(confirm('Thầy/cô muốn nộp bài ngay? Câu chưa trả lời được tính 0 điểm.'))submitTest('Học sinh chủ động nộp',false)};
 document.getElementById('backCodes').onclick=()=>{if(confirm('Quay lại sẽ được tính là rời bài và hệ thống tự động nộp bài. Tiếp tục?'))submitTest('Rời bài theo lựa chọn',true)};
